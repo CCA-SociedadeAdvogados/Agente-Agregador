@@ -1,0 +1,37 @@
+# render.yaml - Render Blueprint Configuration
+# Contract Triage Agent
+
+services:
+  - type: web
+    name: contract-triage-agent
+    runtime: docker
+    region: frankfurt  # ou outra região preferida
+    plan: starter  # starter, standard, pro
+    
+    # Build settings
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    
+    # Environment variables
+    envVars:
+      - key: PLAYBOOK_PATH
+        value: /app/playbook_data.json
+      - key: SUPABASE_URL
+        sync: false  # Set manually in dashboard
+      - key: SUPABASE_KEY
+        sync: false  # Set manually in dashboard
+      - key: PORT
+        value: 8000
+    
+    # Health check
+    healthCheckPath: /health
+    
+    # Auto-deploy on push
+    autoDeploy: true
+    
+    # Scaling (optional - for pro plans)
+    # scaling:
+    #   minInstances: 1
+    #   maxInstances: 3
+    #   targetMemoryPercent: 80
+    #   targetCPUPercent: 80
